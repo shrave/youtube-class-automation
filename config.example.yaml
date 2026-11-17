@@ -1,0 +1,60 @@
+# Settings for the class automation. Copy to config.yaml if it doesn't exist yet.
+
+# Only streams that started on or after this date are touched, so older videos are left alone.
+start_date: "2026-11-18"
+
+# ---------- Dates and timezones ----------
+# The date in each title is worked out in the timezone of that class's location
+# (looked up automatically, e.g. St. Louis -> America/Chicago, Vrindavan -> Asia/Kolkata).
+# This timezone is used only while a class has no location yet. When someone fills in the
+# location in the sheet, the date is re-checked in that location's timezone.
+default_timezone: "America/Chicago"
+
+# Optional: fix a location's timezone by hand if the automatic lookup gets one wrong.
+locations: {}
+#  "St.Luis": "America/Chicago"
+#  "Mayapur": "Asia/Kolkata"
+
+# ---------- Titles ----------
+title:
+  # Placeholders: {verse} {topic} {location} {date}
+  with_location: "{verse} {topic}, {location}, {date}"
+  without_location: "{verse} {topic}, {date}"
+  # When the class isn't on one specific verse (festival talk, etc.)
+  no_verse_with_location: "{topic}, {location}, {date}"
+  no_verse_without_location: "{topic}, {date}"
+  date_format: "%b %-d %Y"        # -> Oct 3 2026
+  # 3-5 real titles from the channel. The AI copies their style for the topic.
+  examples:
+    - "SB 1.2.1 happiness of soul, St.Luis, Oct 3 2026"
+
+# ---------- Playlists ----------
+# The script reads every playlist on the channel (with a few sample titles from each)
+# and the AI picks the ones each class belongs in. Nothing to list here.
+playlist_choice:
+  max_per_video: 2        # e.g. a scripture playlist + a place/tour playlist
+  exclude: []             # playlist names the AI must never use, e.g. ["Kirtans", "Shorts"]
+  refresh_hours: 12       # how often to re-read the channel's playlists
+
+# ---------- Description ----------
+description:
+  header: ""              # optional text under the title, e.g. "Class by ..."
+  footer: ""              # optional text at the end, e.g. links
+  keep_original: false    # true = keep the stream's original description at the bottom
+
+# ---------- Transcription and AI ----------
+transcription:
+  backend: local              # local = free, runs on this Mac | openai = paid API (~$0.006/min)
+  local_model: large-v3-turbo
+  language: en                # main language of the classes (don't leave blank: kirtan confuses auto-detect)
+  cookies_from_browser: ""    # only if streams are private: chrome / safari / firefox
+
+openai:
+  model: gpt-5-mini           # any current OpenAI model that supports structured outputs
+
+# ---------- Google Sheet ----------
+# The ID from the sheet's URL: docs.google.com/spreadsheets/d/<THIS PART>/edit
+google_sheet_id: ""
+
+min_minutes_after_end: 30   # wait this long after a stream ends before processing it
+max_attempts: 3             # give up on a video after this many failures

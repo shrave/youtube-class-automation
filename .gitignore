@@ -1,0 +1,7 @@
+.venv/
+data/
+.env
+client_secret.json
+config.yaml
+__pycache__/
+.DS_Store
